@@ -9,7 +9,10 @@ Wire Jenkins to an existing Vault.
 ## Inputs
 
 All configuration is supplied via caller variables — see `meta/argument_specs.yml`. Required inputs
-have no default and fail fast when missing.
+have no default and fail fast when missing. Jenkins TLS verification defaults to on. Set
+`jenkins_integration_jenkins_ca_path` to a PEM CA bundle on the role execution host when
+using a private CA. `jenkins_integration_jenkins_validate_certs: false` disables certificate
+verification and should only be used deliberately in a controlled test environment.
 
 ## Non-goals
 
