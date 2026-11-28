@@ -9,3 +9,7 @@ jenkins_integration_vault_secret_id: ""          # REQUIRED: AppRole secret_id f
 jenkins_integration_jenkins_url: "https://localhost:8443"
 jenkins_integration_jenkins_admin_user: "admin"
 jenkins_integration_jenkins_admin_password: ""  # REQUIRED: Jenkins admin password (caller-supplied)
+
+# Verify Jenkins TLS by default; supply a CA bundle for a private CA.
+jenkins_integration_jenkins_validate_certs: true
+jenkins_integration_jenkins_ca_path: ""

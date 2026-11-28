@@ -27,7 +27,7 @@
         - jenkins_integration_vault_role_id: AppRole role_id from Vault
         - jenkins_integration_vault_secret_id: AppRole secret_id from Vault
     success_msg: "Required inputs present (Vault endpoint + AppRole credentials)."
-  no_log: false
+  no_log: true
   tags:
     - vault_auth
 
@@ -44,7 +44,8 @@
     url: "{{ jenkins_integration_jenkins_url }}/api/json"
     method: GET
     status_code: 200
-    validate_certs: false
+    validate_certs: "{{ jenkins_integration_jenkins_validate_certs }}"
+    ca_path: "{{ jenkins_integration_jenkins_ca_path | default(omit, true) }}"
     timeout: 10
   register: jenkins_health
   retries: 30
@@ -66,8 +67,10 @@
     user: "{{ jenkins_integration_jenkins_admin_user }}"
     password: "{{ jenkins_integration_jenkins_admin_password }}"
     force_basic_auth: true
-    validate_certs: false
+    validate_certs: "{{ jenkins_integration_jenkins_validate_certs }}"
+    ca_path: "{{ jenkins_integration_jenkins_ca_path | default(omit, true) }}"
     timeout: 10
+  no_log: true
   register: jenkins_crumb
   tags:
     - vault_auth
@@ -79,8 +82,10 @@
     user: "{{ jenkins_integration_jenkins_admin_user }}"
     password: "{{ jenkins_integration_jenkins_admin_password }}"
     force_basic_auth: true
-    validate_certs: false
+    validate_certs: "{{ jenkins_integration_jenkins_validate_certs }}"
+    ca_path: "{{ jenkins_integration_jenkins_ca_path | default(omit, true) }}"
     timeout: 10
+  no_log: true
   register: jenkins_existing_creds
   tags:
     - vault_auth
@@ -117,7 +122,8 @@
     user: "{{ jenkins_integration_jenkins_admin_user }}"
     password: "{{ jenkins_integration_jenkins_admin_password }}"
     force_basic_auth: true
-    validate_certs: false
+    validate_certs: "{{ jenkins_integration_jenkins_validate_certs }}"
+    ca_path: "{{ jenkins_integration_jenkins_ca_path | default(omit, true) }}"
     headers:
       Jenkins-Crumb: "{{ jenkins_crumb.json.crumb }}"
       Cookie: "{{ jenkins_crumb.cookies_string }}"

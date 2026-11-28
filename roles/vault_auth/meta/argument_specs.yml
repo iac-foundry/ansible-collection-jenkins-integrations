@@ -27,3 +27,11 @@ argument_specs:
         type: str
         required: true
         description: Caller-supplied Jenkins admin password; never retrieved by this role.
+      jenkins_integration_jenkins_validate_certs:
+        type: bool
+        default: true
+        description: Verify the Jenkins server TLS certificate.
+      jenkins_integration_jenkins_ca_path:
+        type: str
+        default: ""
+        description: PEM CA bundle path on the host executing the role, or empty to use system trust.
